@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Customs | Luckys Cars Stop - Custom Modifications, Park & Sale & Maintenance</title>
+    <meta name="description" content="Lucky Customs (Luckys Cars Stop) - We do it for passion, not just for business. Crystal-Clear & 100% Transparency in Car Modifications, Park & Sale, and Maintenance. Call +91 9187387347 / +91 9738657979.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#FFC72C',
+                            goldLight: '#FFE375',
+                            goldDark: '#D49B00',
+                            darkBg: '#090A0E',
+                            cardBg: 'rgba(18, 21, 30, 0.75)',
+                            panelBorder: 'rgba(255, 199, 44, 0.18)',
+                            neonGlow: 'rgba(255, 199, 44, 0.4)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Rajdhani', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-gold': '0 0 25px rgba(255, 199, 44, 0.25)',
+                        'neon-gold-lg': '0 0 45px rgba(255, 199, 44, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.67)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Glassmorphic Effects */
+        body {
+            background-color: #090A0E;
+            color: #F3F4F6;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-heading {
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(16, 19, 28, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-gold {
+            background: rgba(22, 25, 36, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 199, 44, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(255, 199, 44, 0.15);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF1B0 0%, #FFC72C 50%, #D49B00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #FFC72C 0%, #E5A800 100%);
+            color: #000;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gold-gradient-btn:hover {
+            background: linear-gradient(135deg, #FFE07A 0%, #FFC72C 100%);
+            box-shadow: 0 0 25px rgba(255, 199, 44, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .grid-bg-overlay {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* 3D Perspective Card Tilt Base */
+        .tilt-card-container {
+            perspective: 1000px;
+        }
+
+        .tilt-card {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090A0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2F3D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFC72C;
+        }
+
+        /* Pulsing Glow Animation */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; filter: blur(20px); }
+            50% { opacity: 0.8; filter: blur(30px); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-brand-gold selection:text-black">
+
+    <!-- Three.js Ambient Garage Canvas -->
+    <canvas id="three-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold via-yellow-500 to-amber-700 flex items-center justify-center text-black font-extrabold text-xl font-heading shadow-neon-gold group-hover:scale-105 transition-transform duration-300">
+                    LC
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-wider text-white">LUCKY</span>
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-wider gold-gradient-text">CUSTOMS</span>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-gray-400 font-medium tracking-wider uppercase">Luckys Cars Stop</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#showcase" class="hover:text-brand-gold transition-colors duration-200">Showcase</a>
+                <a href="#services" class="hover:text-brand-gold transition-colors duration-200">Core Services</a>
+                <a href="#transparency" class="hover:text-brand-gold transition-colors duration-200">100% Transparency</a>
+                <a href="#estimator" class="hover:text-brand-gold transition-colors duration-200">Build Estimator</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors duration-200">Contact Us</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/luckys_cars_stop?igsh=MWs4aG0yMTk2bnVlOQ==" target="_blank" rel="noopener noreferrer" 
+                   class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500 text-white font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-opacity shadow-md">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>Follow Us</span>
+                </a>
+
+                <a href="tel:+919187387347" class="gold-gradient-btn px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 shadow-neon-gold">
+                    <i class="fa-solid fa-phone"></i>
+                    <span class="hidden sm:inline">Call Garage</span>
+                    <span class="sm:hidden">Call</span>
+                </a>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 text-xl focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10 px-6 py-6 space-y-4">
+            <a href="#showcase" class="block text-gray-200 hover:text-brand-gold font-medium py-1">Showcase Vehicles</a>
+            <a href="#services" class="block text-gray-200 hover:text-brand-gold font-medium py-1">Core Services</a>
+            <a href="#transparency" class="block text-gray-200 hover:text-brand-gold font-medium py-1">100% Transparency Guarantee</a>
+            <a href="#estimator" class="block text-gray-200 hover:text-brand-gold font-medium py-1">Build & Service Estimator</a>
+            <a href="#contact" class="block text-gray-200 hover:text-brand-gold font-medium py-1">Contact Details</a>
+            <div class="pt-4 border-t border-white/10 space-y-3">
+                <a href="https://www.instagram.com/luckys_cars_stop?igsh=MWs4aG0yMTk2bnVlOQ==" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold text-sm">
+                    <i class="fa-brands fa-instagram"></i> Follow on Instagram
+                </a>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="tel:+919187387347" class="py-2.5 rounded-lg bg-white/10 text-brand-gold border border-brand-gold/30 text-center font-bold text-xs flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-phone"></i> +91 9187387347
+                    </a>
+                    <a href="tel:+919738657979" class="py-2.5 rounded-lg bg-white/10 text-brand-gold border border-brand-gold/30 text-center font-bold text-xs flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-phone"></i> +91 9738657979
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 pt-24">
+
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 overflow-hidden">
+            <!-- Background Ambient Glow Spotlights -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-gold/15 rounded-full animate-pulse-glow pointer-events-none"></div>
+            <div class="absolute bottom-10 left-10 w-72 h-72 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto text-center relative z-10 space-y-8">
+                <!-- Tagline Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel-gold text-xs sm:text-sm font-semibold text-brand-gold tracking-wide uppercase shadow-neon-gold">
+                    <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                    <span>Tagline: "We do it for passion, not just for business."</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold font-heading tracking-tight leading-none text-white">
+                    LUCKY CUSTOMS
+                    <span class="block mt-2 text-3xl sm:text-5xl md:text-6xl gold-gradient-text">
+                        LUCKYS CARS STOP
+                    </span>
+                </h1>
+
+                <!-- Value Proposition -->
+                <p class="text-lg sm:text-2xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed">
+                    Built on <span class="text-white font-bold underline decoration-brand-gold decoration-2 underline-offset-4">Crystal-Clear & 100% Transparency</span>. 
+                    From iconic tuner builds to seamless Park & Sale consignments and master garage servicing.
+                </p>
+
+                <!-- Call To Action Grid -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#showcase" class="w-full sm:w-auto gold-gradient-btn px-8 py-4 rounded-xl text-base font-extrabold flex items-center justify-center gap-3 shadow-neon-gold">
+                        <i class="fa-solid fa-fire text-lg"></i>
+                        <span>Explore 3D Garage Showcase</span>
+                    </a>
+                    
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <a href="tel:+919187387347" class="flex-1 sm:flex-none glass-panel hover:border-brand-gold px-6 py-4 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-phone text-brand-gold"></i>
+                            <span>+91 9187387347</span>
+                        </a>
+                        <a href="tel:+919738657979" class="flex-1 sm:flex-none glass-panel hover:border-brand-gold px-6 py-4 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-phone text-brand-gold"></i>
+                            <span>+91 9738657979</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Highlights Stats Row -->
+                <div class="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-brand-gold">
+                        <p class="text-xs text-gray-400 uppercase font-semibold">Consignment</p>
+                        <p class="text-lg font-bold font-heading text-white mt-1">Park & Sale</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">100% Verified Deals</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-brand-gold">
+                        <p class="text-xs text-gray-400 uppercase font-semibold">Tuning & Aero</p>
+                        <p class="text-lg font-bold font-heading text-white mt-1">Car Modification</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Custom Stance & ECU</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-brand-gold">
+                        <p class="text-xs text-gray-400 uppercase font-semibold">Precision Care</p>
+                        <p class="text-lg font-bold font-heading text-white mt-1">Service & Care</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Complete Diagnostics</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border-l-4 border-brand-gold">
+                        <p class="text-xs text-gray-400 uppercase font-semibold">Core Value</p>
+                        <p class="text-lg font-bold font-heading text-brand-gold mt-1">Zero Hidden Cost</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Crystal-Clear Deals</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 3D Showcase Section (4-Slide Carousel with Tilt Cards) -->
+        <section id="showcase" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="flex items-center gap-2 text-brand-gold text-sm font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>High-Performance Garage Showcase</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold font-heading text-white mt-2">
+                        FLAGSHIP BUILDS & SERVICES
+                    </h2>
+                    <p class="text-gray-400 mt-2 max-w-xl text-sm sm:text-base">
+                        Hover or drag cards to interact with the 3D perspective garage view. Complete engineering precision for every enthusiast.
+                    </p>
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="flex items-center gap-4">
+                    <span id="slide-counter" class="font-heading font-bold text-xl text-brand-gold tracking-widest">01 / 04</span>
+                    <div class="flex items-center gap-2">
+                        <button id="prev-slide" class="w-12 h-12 rounded-xl glass-panel hover:border-brand-gold flex items-center justify-center text-white hover:text-brand-gold transition-all text-lg">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button id="next-slide" class="w-12 h-12 rounded-xl glass-panel hover:border-brand-gold flex items-center justify-center text-white hover:text-brand-gold transition-all text-lg">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Viewport Wrapper -->
+            <div class="relative overflow-hidden rounded-3xl p-1">
+                <div id="carousel-track" class="flex transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing">
+                    
+                    <!-- Slide 1: Honda City VTEC (Type 2) -->
+                    <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                        <div class="tilt-card-container">
+                            <div class="tilt-card glass-panel-gold rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-gold/30 shadow-neon-gold">
+                                <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] overflow-hidden group">
+                                    <img src="./assets/honda_city_vtec.jpg" alt="Honda City VTEC Type 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                                    <div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-lg text-xs font-extrabold text-brand-gold uppercase tracking-wider">
+                                        Slide 01 • Classic Legend
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-1">Honda City VTEC (Type 2)</div>
+                                        <h3 class="text-2xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
+                                            Legendary Japanese Steel
+                                        </h3>
+                                        <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                            "Precision tuning & classic lines." Custom restored B15B VTEC headwork, high-flow exhaust header, stiffened lower arm brace, and custom stance.
+                                        </p>
+                                        
+                                        <div class="mt-6 flex flex-wrap gap-2">
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">B15B High Rev VTEC</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Custom Headers</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Stance Suspension</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Resto-Mod</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Target Output</p>
+                                            <p class="text-lg font-bold font-heading text-brand-gold">140+ BHP Tuned</p>
+                                        </div>
+                                        <button onclick="openModal('city-vtec')" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                                            <span>Build Specs</span>
+                                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Modified Honda Civic -->
+                    <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                        <div class="tilt-card-container">
+                            <div class="tilt-card glass-panel-gold rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-gold/30 shadow-neon-gold">
+                                <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] overflow-hidden group">
+                                    <img src="./assets/modified_honda_civic.jpg" alt="Modified Honda Civic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                                    <div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-lg text-xs font-extrabold text-brand-gold uppercase tracking-wider">
+                                        Slide 02 • Extreme Stance
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-1">Modified Honda Civic</div>
+                                        <h3 class="text-2xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
+                                            Custom Stance & Aero
+                                        </h3>
+                                        <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                            "Widebody fitment & ECU remapping." Aggressive custom aero body kit, Stage 2 performance tuning, valvetronic performance exhaust, and air-ride lowering stance.
+                                        </p>
+                                        
+                                        <div class="mt-6 flex flex-wrap gap-2">
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Custom Widebody</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Stage 2 ECU Remap</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Valvetronic Exhaust</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Deep Dish Alloys</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Modification Type</p>
+                                            <p class="text-lg font-bold font-heading text-brand-gold">Widebody + Pops & Bangs</p>
+                                        </div>
+                                        <button onclick="openModal('civic')" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                                            <span>Build Specs</span>
+                                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Modified Maruti Zen -->
+                    <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                        <div class="tilt-card-container">
+                            <div class="tilt-card glass-panel-gold rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-gold/30 shadow-neon-gold">
+                                <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] overflow-hidden group">
+                                    <img src="./assets/modified_maruti_zen.jpg" alt="Modified Maruti Zen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                                    <div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-lg text-xs font-extrabold text-brand-gold uppercase tracking-wider">
+                                        Slide 03 • Pocket Rocket
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-1">Modified Maruti Zen</div>
+                                        <h3 class="text-2xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
+                                            The Original Pocket Rocket
+                                        </h3>
+                                        <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                            "Lightweight performance & custom paint." Liquid gold and matte black finish, G13B engine swap option, front intercooler mesh, rally stance, and bucket seat cockpit.
+                                        </p>
+                                        
+                                        <div class="mt-6 flex flex-wrap gap-2">
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Lightweight Chassis</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Custom Liquid Gold</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Front Intercooler</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Track Ready</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Power-to-Weight</p>
+                                            <p class="text-lg font-bold font-heading text-brand-gold">Ultra Agile Beast</p>
+                                        </div>
+                                        <button onclick="openModal('zen')" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                                            <span>Build Specs</span>
+                                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Park & Sale / Service -->
+                    <div class="w-full flex-shrink-0 px-2 sm:px-4">
+                        <div class="tilt-card-container">
+                            <div class="tilt-card glass-panel-gold rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 border border-brand-gold/30 shadow-neon-gold">
+                                <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] overflow-hidden group">
+                                    <img src="./assets/park_and_sale.jpg" alt="Park and Sale Showroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                                    <div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-lg text-xs font-extrabold text-brand-gold uppercase tracking-wider">
+                                        Slide 04 • Park & Sale Studio
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-1">Park & Sale / Service</div>
+                                        <h3 class="text-2xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
+                                            100% Transparent Deals
+                                        </h3>
+                                        <p class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed">
+                                            "Complete maintenance & consignment." Sell your custom car or buy verified enthusiasts cars under complete 100% transparency with zero hidden middleman markups.
+                                        </p>
+                                        
+                                        <div class="mt-6 flex flex-wrap gap-2">
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Park & Sale Studio</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Crystal-Clear Terms</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Master Diagnostics</span>
+                                            <span class="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-300">Verified Inspection</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs text-gray-400">Value Guarantee</p>
+                                            <p class="text-lg font-bold font-heading text-brand-gold">100% Transparent</p>
+                                        </div>
+                                        <button onclick="openModal('park-sale')" class="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                                            <span>List / Book Service</span>
+                                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Slide Indicator Dots -->
+            <div class="flex items-center justify-center gap-3 mt-8">
+                <button class="dot-btn w-10 h-2 rounded-full bg-brand-gold transition-all" data-index="0"></button>
+                <button class="dot-btn w-3 h-2 rounded-full bg-white/20 hover:bg-white/50 transition-all" data-index="1"></button>
+                <button class="dot-btn w-3 h-2 rounded-full bg-white/20 hover:bg-white/50 transition-all" data-index="2"></button>
+                <button class="dot-btn w-3 h-2 rounded-full bg-white/20 hover:bg-white/50 transition-all" data-index="3"></button>
+            </div>
+        </section>
+
+        <!-- 100% Transparency Banner Section -->
+        <section id="transparency" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="glass-panel-gold rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-brand-gold/30 shadow-neon-gold">
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-shield-halved text-[240px] text-brand-gold"></i>
+                </div>
+
+                <div class="max-w-3xl relative z-10 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-widest">
+                        <i class="fa-solid fa-award text-sm"></i>
+                        <span>Core Business Standard</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+                        CRYSTAL-CLEAR & 100% TRANSPARENCY
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                        At <strong class="text-white">Lucky Customs</strong>, we break the traditional shady garage norms. Whether you park your car for consignment sale, perform ECU tuning, or bring in your vehicle for routine maintenance, every penny, part, and process is documented and shared openly with you.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Zero Hidden Fees</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Fixed consignment margin & upfront quote breakdown.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Genuine Parts & Testing</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Direct unboxing, serial numbers, and dyno diagnostic proof.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Live Build Updates</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Photo & video progress shared via direct WhatsApp updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Section (Footer Grid Core Services) -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <div class="text-brand-gold text-xs font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-wrench"></i> What We Do Best
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+                    OUR CORE SERVICE OFFERINGS
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Driven by raw passion. Built for car enthusiasts, daily drivers, and custom project dreamers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1: Park & Sale -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-2">
+                    <div class="space-y-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-gold/20 to-amber-600/20 text-brand-gold flex items-center justify-center text-3xl group-hover:scale-110 group-hover:shadow-neon-gold transition-all">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-brand-gold uppercase tracking-wider">Consignment Hub</span>
+                            <h3 class="text-2xl font-bold font-heading text-white mt-1">Park & Sale</h3>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                Leave your vehicle at our secure studio showroom. We handle deep detailing, high-end photography, direct buyer screenings, and transparent final sales.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>100% Transparent Price Agreement</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>High-Enthusiast Network Exposure</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Full Detailing & Studio Display</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="tel:+919187387347" class="w-full py-3 rounded-xl bg-white/10 hover:bg-brand-gold hover:text-black font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <span>Park & Sell Your Car</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Car Modification -->
+                <div class="glass-panel p-8 rounded-3xl border border-brand-gold/30 hover:border-brand-gold transition-all duration-300 group flex flex-col justify-between hover:-translate-y-2 shadow-neon-gold">
+                    <div class="space-y-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-gold to-amber-600 text-black flex items-center justify-center text-3xl group-hover:scale-110 transition-all">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-brand-gold uppercase tracking-wider">Garage Studio</span>
+                            <h3 class="text-2xl font-bold font-heading text-white mt-1">Car Modification</h3>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                Turn your stock ride into a head-turning masterpiece. Widebody aero fitment, ECU remapping, custom exhaust fabrication, stance suspension, and custom paint jobs.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Custom Stance & Widebody Aero</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>ECU Remapping & Performance Exhaust</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Liquid Gold / Custom Matte Paint</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="#estimator" class="w-full gold-gradient-btn py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                            <span>Plan Custom Build</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Car Service & Maintenance -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between hover:-translate-y-2">
+                    <div class="space-y-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-gold/20 to-amber-600/20 text-brand-gold flex items-center justify-center text-3xl group-hover:scale-110 group-hover:shadow-neon-gold transition-all">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-brand-gold uppercase tracking-wider">Master Maintenance</span>
+                            <h3 class="text-2xl font-bold font-heading text-white mt-1">Car Service & Care</h3>
+                            <p class="text-gray-300 text-sm mt-3 leading-relaxed">
+                                Complete mechanical overhaul, diagnostic scans, synthetic fluid replacements, brake upgrades, and electrical troubleshooting for peak reliability.
+                            </p>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Computer OBD Diagnostics</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Engine Overhaul & Fluid Flushes</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                <span>Brake & Suspension Refresh</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-white/10">
+                        <a href="tel:+919738657979" class="w-full py-3 rounded-xl bg-white/10 hover:bg-brand-gold hover:text-black font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <span>Book General Service</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Build & Service Estimator Widget -->
+        <section id="estimator" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 relative">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-white/10">
+                    <div>
+                        <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">Instant Transparency Tool</span>
+                        <h3 class="text-2xl sm:text-4xl font-extrabold font-heading text-white mt-1">BUILD & SERVICE ESTIMATOR</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm mt-1">Select your desired services for a transparent scope preview.</p>
+                    </div>
+                    <div class="glass-panel-gold px-4 py-2 rounded-xl text-center">
+                        <span class="text-[10px] text-gray-400 uppercase font-semibold block">Estimated Turnaround</span>
+                        <span id="estimated-time" class="text-sm font-bold font-heading text-brand-gold">2 - 5 Working Days</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Left: Checkboxes -->
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Select Services Required:</label>
+                        
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="estimator-option accent-brand-gold w-4 h-4" data-time="3" data-name="Custom Stance / Lowering Suspension" checked>
+                            <span class="text-sm text-gray-200 font-medium">Custom Stance / Lowering Suspension</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="estimator-option accent-brand-gold w-4 h-4" data-time="2" data-name="Stage 1 / Stage 2 ECU Remap" checked>
+                            <span class="text-sm text-gray-200 font-medium">Stage 1 / Stage 2 ECU Remap</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="estimator-option accent-brand-gold w-4 h-4" data-time="5" data-name="Custom Aero Body Kit & Painting">
+                            <span class="text-sm text-gray-200 font-medium">Custom Aero Body Kit & Painting</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="estimator-option accent-brand-gold w-4 h-4" data-time="1" data-name="Park & Sale Studio Detailing & Listing">
+                            <span class="text-sm text-gray-200 font-medium">Park & Sale Studio Detailing & Listing</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 cursor-pointer transition-colors">
+                            <input type="checkbox" class="estimator-option accent-brand-gold w-4 h-4" data-time="1" data-name="Comprehensive Service & Fluids Refresh">
+                            <span class="text-sm text-gray-200 font-medium">Comprehensive Service & Fluids Refresh</span>
+                        </label>
+                    </div>
+
+                    <!-- Right: Summary Box -->
+                    <div class="glass-panel-gold rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-gold">
+                                <span>Selected Scope Summary</span>
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+
+                            <ul id="selected-list" class="mt-4 space-y-2 text-xs text-gray-300">
+                                <!-- Populated dynamically by JS -->
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 space-y-3">
+                            <p class="text-[11px] text-gray-400 leading-normal">
+                                *All quotes are finalized after physical garage inspection with 100% transparent part pricing receipts.
+                            </p>
+                            <a id="estimator-whatsapp-btn" href="#" target="_blank" class="w-full gold-gradient-btn py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Discuss Estimate on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prominent Contact & Call CTA Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <div class="text-brand-gold text-xs font-bold uppercase tracking-widest">
+                    <i class="fa-solid fa-phone-volume"></i> Direct Garage Line
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-heading text-white">
+                    CONNECT WITH LUCKY CUSTOMS
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Ready to transform your car, list it on consignment, or get a quick maintenance consultation? Reach us directly!
+                </p>
+            </div>
+
+            <!-- Double Phone Contact Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Phone 1 Card -->
+                <div class="glass-panel p-8 rounded-3xl border border-brand-gold/30 hover:border-brand-gold transition-all text-center space-y-4 shadow-neon-gold">
+                    <div class="w-16 h-16 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest block">Primary Hotline</span>
+                    <h3 class="text-3xl font-extrabold font-heading text-white">+91 9187387347</h3>
+                    <p class="text-xs text-gray-300">Instant response for Modifications, Park & Sale, and Garage Visit appointments.</p>
+                    <a href="tel:+919187387347" class="inline-flex gold-gradient-btn px-8 py-3 rounded-xl text-xs font-extrabold items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call Now (+91 9187387347)
+                    </a>
+                </div>
+
+                <!-- Phone 2 Card -->
+                <div class="glass-panel p-8 rounded-3xl border border-brand-gold/30 hover:border-brand-gold transition-all text-center space-y-4 shadow-neon-gold">
+                    <div class="w-16 h-16 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-phone-flip"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest block">Secondary Hotline</span>
+                    <h3 class="text-3xl font-extrabold font-heading text-white">+91 9738657979</h3>
+                    <p class="text-xs text-gray-300">Direct desk for Service Scheduling, Parts Inquiry, and Consignment Status.</p>
+                    <a href="tel:+919738657979" class="inline-flex gold-gradient-btn px-8 py-3 rounded-xl text-xs font-extrabold items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call Now (+91 9738657979)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instagram Highlight Banner -->
+            <div class="glass-panel rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-600 via-purple-600 to-amber-500 text-white flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold font-heading text-white">@luckys_cars_stop</h4>
+                        <p class="text-xs text-gray-400">Follow our daily build logs, sound clips, dyno runs, and new Park & Sale arrivals!</p>
+                    </div>
+                </div>
+                <a href="https://www.instagram.com/luckys_cars_stop?igsh=MWs4aG0yMTk2bnVlOQ==" target="_blank" rel="noopener noreferrer" 
+                   class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500 text-white font-bold text-xs tracking-wider uppercase hover:opacity-90 transition-opacity text-center">
+                    Follow on Instagram
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 glass-panel border-t border-white/10 pt-16 pb-24 sm:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Info -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-gold flex items-center justify-center text-black font-extrabold font-heading text-lg">
+                            LC
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">LUCKY CUSTOMS</span>
+                    </div>
+                    <p class="text-xs text-brand-gold italic">"We do it for passion, not just for business."</p>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        High-performance custom garage studio located for enthusiasts seeking crystal-clear transparency in every deal.
+                    </p>
+                </div>
+
+                <!-- Core Service 1 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white font-heading tracking-wider uppercase mb-3">01. Park & Sale</h4>
+                    <p class="text-xs text-gray-400 mb-3">Enthusiast car consignment studio with 100% transparent pricing & verified buyers.</p>
+                    <a href="tel:+919187387347" class="text-xs font-bold text-brand-gold hover:underline">Inquire Park & Sale &rarr;</a>
+                </div>
+
+                <!-- Core Service 2 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white font-heading tracking-wider uppercase mb-3">02. Modifications</h4>
+                    <p class="text-xs text-gray-400 mb-3">Widebody aero kits, stance suspension, ECU remapping, & performance exhaust fabrication.</p>
+                    <a href="#estimator" class="text-xs font-bold text-brand-gold hover:underline">Calculate Build Estimate &rarr;</a>
+                </div>
+
+                <!-- Core Service 3 -->
+                <div>
+                    <h4 class="text-sm font-bold text-white font-heading tracking-wider uppercase mb-3">03. Maintenance</h4>
+                    <p class="text-xs text-gray-400 mb-3">Full OBD diagnostics, engine overhauls, fluid flushes, & precision brake upgrades.</p>
+                    <a href="tel:+919738657979" class="text-xs font-bold text-brand-gold hover:underline">Schedule Service Call &rarr;</a>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+                <p>&copy; <span id="year"></span> Lucky Customs (Luckys Cars Stop). All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span>Value Proposition: <strong>100% Transparency</strong></span>
+                    <a href="https://www.instagram.com/luckys_cars_stop?igsh=MWs4aG0yMTk2bnVlOQ==" target="_blank" class="hover:text-brand-gold">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Call Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden glass-panel border-t border-brand-gold/30 p-3 grid grid-cols-2 gap-2 shadow-neon-gold">
+        <a href="tel:+919187387347" class="gold-gradient-btn py-2.5 rounded-xl text-center text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-phone"></i>
+            <span>Call +91 9187387347</span>
+        </a>
+        <a href="tel:+919738657979" class="gold-gradient-btn py-2.5 rounded-xl text-center text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-phone"></i>
+            <span>Call +91 9738657979</span>
+        </a>
+    </div>
+
+    <!-- Modal Dialog for Spec Quick View -->
+    <div id="spec-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel-gold rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-brand-gold/40 shadow-neon-gold">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="space-y-4">
+                <!-- Dynamic content inserted by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 1. Three.js Garage Canvas Background
+        (function initThreeBackground() {
+            const canvas = document.getElementById('three-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Grid Floor
+            const gridHelper = new THREE.GridHelper(100, 50, 0xFFC72C, 0x333333);
+            gridHelper.position.y = -5;
+            scene.add(gridHelper);
+
+            // Floating Light Particles
+            const particlesCount = 120;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 60;
+                positions[i + 1] = (Math.random() - 0.5) * 40;
+                positions[i + 2] = (Math.random() - 0.5) * 60;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const material = new THREE.PointsMaterial({
+                size: 0.15,
+                color: 0xFFC72C,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const particleSystem = new THREE.Points(geometry, material);
+            scene.add(particleSystem);
+
+            camera.position.z = 15;
+            camera.position.y = 2;
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+            });
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                particleSystem.rotation.y += 0.001;
+                particleSystem.rotation.x += 0.0005;
+
+                camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 3 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Resize handle
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        })();
+
+        // 2. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 3. Carousel Logic with Touch/Swipe & Indicators
+        const track = document.getElementById('carousel-track');
+        const counter = document.getElementById('slide-counter');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+        const dotBtns = document.querySelectorAll('.dot-btn');
+
+        let currentSlide = 0;
+        const totalSlides = 4;
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+
+            dotBtns.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.className = 'dot-btn w-10 h-2 rounded-full bg-brand-gold transition-all';
+                } else {
+                    dot.className = 'dot-btn w-3 h-2 rounded-full bg-white/20 hover:bg-white/50 transition-all';
+                }
+            });
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        });
+
+        dotBtns.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                currentSlide = parseInt(e.target.getAttribute('data-index'));
+                updateCarousel();
+            });
+        });
+
+        // Touch/Swipe Gestures for Mobile
+        let startX = 0;
+        let isSwiping = false;
+
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isSwiping = true;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            if (!isSwiping) return;
+            const endX = e.changedTouches[0].clientX;
+            const diffX = startX - endX;
+
+            if (Math.abs(diffX) > 40) {
+                if (diffX > 0) {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                } else {
+                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                }
+                updateCarousel();
+            }
+            isSwiping = false;
+        }, { passive: true });
+
+        // 4. 3D Card Perspective Tilt Effect
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 5. Spec Quick View Modal
+        const modalData = {
+            'city-vtec': {
+                title: 'Honda City VTEC (Type 2)',
+                tagline: 'Legendary Japanese Steel',
+                description: 'Custom restored B15B VTEC headwork, high-flow exhaust header, stiffened lower arm brace, and custom stance fitment.',
+                specs: [
+                    { label: 'Engine', value: '1.5L SOHC VTEC (B15B)' },
+                    { label: 'Max Output', value: '140+ BHP Tuned' },
+                    { label: 'Exhaust', value: 'Custom 4-2-1 Headers & Straightpipe' },
+                    { label: 'Suspension', value: 'Stiffened Lower Brace & Lowering Springs' },
+                    { label: 'Transparency Guarantee', value: '100% Genuine Receipts & Dyno Verification' }
+                ],
+                phone: '+919187387347'
+            },
+            'civic': {
+                title: 'Modified Honda Civic',
+                tagline: 'Custom Stance & Aero',
+                description: 'Aggressive custom widebody kit, Stage 2 performance tuning, valvetronic performance exhaust, and air-ride lowering stance.',
+                specs: [
+                    { label: 'Body Kit', value: 'Custom Hand-Crafted Widebody' },
+                    { label: 'ECU Tuning', value: 'Stage 2 Pops & Bangs Remap' },
+                    { label: 'Exhaust System', value: 'Valvetronic Dual Tip' },
+                    { label: 'Wheels & Fitment', value: '18" Deep Dish Lightweight Alloys' },
+                    { label: 'Transparency Guarantee', value: 'Complete Part Invoices Shared' }
+                ],
+                phone: '+919187387347'
+            },
+            'zen': {
+                title: 'Modified Maruti Zen',
+                tagline: 'The Original Pocket Rocket',
+                description: 'Liquid gold and matte black dual-tone custom paint job, G13B engine swap option, front intercooler mesh, and rally stance.',
+                specs: [
+                    { label: 'Chassis', value: 'Lightweight Resto-Mod' },
+                    { label: 'Paint Job', value: 'Custom Liquid Gold & Matte Black' },
+                    { label: 'Cockpit', value: 'Rally Bucket Seats & Sports Steering' },
+                    { label: 'Handling', value: 'Front Strut Bar & Track Dampers' },
+                    { label: 'Transparency Guarantee', value: 'Step-by-step Video Build Logs' }
+                ],
+                phone: '+919738657979'
+            },
+            'park-sale': {
+                title: 'Park & Sale Studio / Maintenance',
+                tagline: '100% Transparent Consignment',
+                description: 'Sell your custom vehicle or service your daily driver under complete transparency with zero hidden middleman fees.',
+                specs: [
+                    { label: 'Consignment Fee', value: 'Fixed & Agreed Commission' },
+                    { label: 'Display Studio', value: 'Indoor Secure High-End Garage' },
+                    { label: 'Marketing', value: 'Enthusiast Network & Social Feature' },
+                    { label: 'Maintenance', value: 'Full Computer Diagnostics & Fluid Refresh' },
+                    { label: 'Transparency Guarantee', value: 'Direct Buyer-Seller Communication' }
+                ],
+                phone: '+919738657979'
+            }
+        };
+
+        function openModal(key) {
+            const data = modalData[key];
+            if (!data) return;
+
+            const modal = document.getElementById('spec-modal');
+            const content = document.getElementById('modal-content');
+
+            let specsHTML = data.specs.map(s => `
+                <div class="flex justify-between items-center py-2 border-b border-white/10 text-xs">
+                    <span class="text-gray-400 font-medium">${s.label}</span>
+                    <span class="text-white font-bold font-heading text-sm">${s.value}</span>
+                </div>
+            `).join('');
+
+            content.innerHTML = `
+                <div>
+                    <span class="text-xs font-bold text-brand-gold uppercase tracking-widest">${data.tagline}</span>
+                    <h3 class="text-2xl font-bold font-heading text-white mt-1">${data.title}</h3>
+                    <p class="text-xs text-gray-300 mt-2">${data.description}</p>
+                </div>
+                <div class="py-2">
+                    ${specsHTML}
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <a href="tel:${data.phone}" class="flex-1 gold-gradient-btn py-3 rounded-xl text-center text-xs font-bold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call Garage Hotline</span>
+                    </a>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('spec-modal').classList.add('hidden');
+        }
+
+        // Close modal on click outside
+        document.getElementById('spec-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'spec-modal') closeModal();
+        });
+
+        // 6. Build Estimator Dynamic Calculator
+        const options = document.querySelectorAll('.estimator-option');
+        const selectedList = document.getElementById('selected-list');
+        const timeDisplay = document.getElementById('estimated-time');
+        const whatsappBtn = document.getElementById('estimator-whatsapp-btn');
+
+        function updateEstimator() {
+            let totalTime = 0;
+            let items = [];
+
+            options.forEach(opt => {
+                if (opt.checked) {
+                    const name = opt.getAttribute('data-name');
+                    const time = parseInt(opt.getAttribute('data-time'));
+                    totalTime += time;
+                    items.push(name);
+                }
+            });
+
+            if (items.length === 0) {
+                selectedList.innerHTML = '<li class="text-gray-500 italic">No services selected. Check options on the left.</li>';
+                timeDisplay.textContent = '0 Days';
+                whatsappBtn.href = '#';
+                return;
+            }
+
+            selectedList.innerHTML = items.map(item => `
+                <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-brand-gold"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            timeDisplay.textContent = `${totalTime} - ${totalTime + 2} Working Days`;
+
+            const message = encodeURIComponent(`Hi Lucky Customs, I am interested in the following build options:\n- ${items.join('\n- ')}\n\nPlease provide a transparent consultation.`);
+            whatsappBtn.href = `https://wa.me/919187387347?text=${message}`;
+        }
+
+        options.forEach(opt => opt.addEventListener('change', updateEstimator));
+        updateEstimator();
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 7. Smooth Scroll Anchor Link Handler
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.length > 1) {
+                    const targetElem = document.querySelector(targetId);
+                    if (targetElem) {
+                        e.preventDefault();
+                        targetElem.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
